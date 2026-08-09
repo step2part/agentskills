@@ -1,4 +1,4 @@
-"""CLI for skills-ref library."""
+"""CLI für die skills-ref-Bibliothek."""
 
 import json
 import sys
@@ -13,28 +13,28 @@ from .validator import validate
 
 
 def _is_skill_md_file(path: Path) -> bool:
-    """Check if path points directly to a SKILL.md or skill.md file."""
+    """Prüfen, ob der Pfad direkt auf eine SKILL.md- oder skill.md-Datei zeigt."""
     return path.is_file() and path.name.lower() == "skill.md"
 
 
 @click.group()
 @click.version_option()
 def main():
-    """Reference library for Agent Skills."""
+    """Referenzbibliothek für Agent Skills."""
     pass
 
 
 @main.command("validate")
 @click.argument("skill_path", type=click.Path(exists=True, path_type=Path))
 def validate_cmd(skill_path: Path):
-    """Validate a skill directory.
+    """Ein Skill-Verzeichnis validieren.
 
-    Checks that the skill has a valid SKILL.md with proper frontmatter,
-    correct naming conventions, and required fields.
+    Prüft, ob der Skill ein gültiges SKILL.md mit korrektem Frontmatter,
+    passenden Namenskonventionen und erforderlichen Feldern besitzt.
 
-    Exit codes:
-        0: Valid skill
-        1: Validation errors found
+    Exit-Codes:
+        0: Gültiger Skill
+        1: Validierungsfehler gefunden
     """
     if _is_skill_md_file(skill_path):
         skill_path = skill_path.parent
@@ -53,14 +53,14 @@ def validate_cmd(skill_path: Path):
 @main.command("read-properties")
 @click.argument("skill_path", type=click.Path(exists=True, path_type=Path))
 def read_properties_cmd(skill_path: Path):
-    """Read and print skill properties as JSON.
+    """Skill-Eigenschaften lesen und als JSON ausgeben.
 
-    Parses the YAML frontmatter from SKILL.md and outputs the
-    properties as JSON.
+    Parst das YAML-Frontmatter aus SKILL.md und gibt die
+    Eigenschaften als JSON aus.
 
-    Exit codes:
-        0: Success
-        1: Parse error
+    Exit-Codes:
+        0: Erfolg
+        1: Parse-Fehler
     """
     try:
         if _is_skill_md_file(skill_path):
@@ -78,13 +78,13 @@ def read_properties_cmd(skill_path: Path):
     "skill_paths", type=click.Path(exists=True, path_type=Path), nargs=-1, required=True
 )
 def to_prompt_cmd(skill_paths: tuple[Path, ...]):
-    """Generate <available_skills> XML for agent prompts.
+    """<available_skills>-XML für Agent-Prompts erzeugen.
 
-    Accepts one or more skill directories.
+    Akzeptiert ein oder mehrere Skill-Verzeichnisse.
 
-    Exit codes:
-        0: Success
-        1: Error
+    Exit-Codes:
+        0: Erfolg
+        1: Fehler
     """
     try:
         resolved_paths = []

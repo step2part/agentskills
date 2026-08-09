@@ -1,4 +1,4 @@
-"""YAML frontmatter parsing for SKILL.md files."""
+"""Parsen des YAML-Frontmatters von SKILL.md-Dateien."""
 
 from pathlib import Path
 from typing import Optional
@@ -10,15 +10,15 @@ from .models import SkillProperties
 
 
 def find_skill_md(skill_dir: Path) -> Optional[Path]:
-    """Find the SKILL.md file in a skill directory.
+    """Die SKILL.md-Datei in einem Skill-Verzeichnis finden.
 
-    Prefers SKILL.md (uppercase) but accepts skill.md (lowercase).
+    SKILL.md (Großschreibung) wird bevorzugt, skill.md (Kleinschreibung) aber akzeptiert.
 
     Args:
-        skill_dir: Path to the skill directory
+        skill_dir: Pfad zum Skill-Verzeichnis
 
     Returns:
-        Path to the SKILL.md file, or None if not found
+        Pfad zur SKILL.md-Datei oder None, wenn sie nicht gefunden wurde
     """
     for name in ("SKILL.md", "skill.md"):
         path = skill_dir / name
@@ -28,16 +28,16 @@ def find_skill_md(skill_dir: Path) -> Optional[Path]:
 
 
 def parse_frontmatter(content: str) -> tuple[dict, str]:
-    """Parse YAML frontmatter from SKILL.md content.
+    """YAML-Frontmatter aus dem Inhalt von SKILL.md parsen.
 
     Args:
-        content: Raw content of SKILL.md file
+        content: Roher Inhalt der SKILL.md-Datei
 
     Returns:
-        Tuple of (metadata dict, markdown body)
+        Tupel aus (Metadaten-Wörterbuch, Markdown-Hauptteil)
 
     Raises:
-        ParseError: If frontmatter is missing or invalid
+        ParseError: Wenn Frontmatter fehlt oder ungültig ist
     """
     if not content.startswith("---"):
         raise ParseError("SKILL.md must start with YAML frontmatter (---)")
@@ -65,20 +65,20 @@ def parse_frontmatter(content: str) -> tuple[dict, str]:
 
 
 def read_properties(skill_dir: Path) -> SkillProperties:
-    """Read skill properties from SKILL.md frontmatter.
+    """Skill-Eigenschaften aus dem Frontmatter von SKILL.md lesen.
 
-    This function parses the frontmatter and returns properties.
-    It does NOT perform full validation. Use validate() for that.
+    Diese Funktion parst das Frontmatter und gibt die Eigenschaften zurück.
+    Sie führt KEINE vollständige Validierung durch. Verwende dafür validate().
 
     Args:
-        skill_dir: Path to the skill directory
+        skill_dir: Pfad zum Skill-Verzeichnis
 
     Returns:
-        SkillProperties with parsed metadata
+        SkillProperties mit den gelesenen Metadaten
 
     Raises:
-        ParseError: If SKILL.md is missing or has invalid YAML
-        ValidationError: If required fields (name, description) are missing
+        ParseError: Wenn SKILL.md fehlt oder ungültiges YAML enthält
+        ValidationError: Wenn erforderliche Felder (name, description) fehlen
     """
     skill_dir = Path(skill_dir)
     skill_md = find_skill_md(skill_dir)

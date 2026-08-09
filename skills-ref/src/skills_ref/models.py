@@ -1,4 +1,4 @@
-"""Data models for Agent Skills."""
+"""Datenmodelle für Agent Skills."""
 
 from dataclasses import dataclass, field
 from typing import Optional
@@ -6,16 +6,16 @@ from typing import Optional
 
 @dataclass
 class SkillProperties:
-    """Properties parsed from a skill's SKILL.md frontmatter.
+    """Aus dem Frontmatter einer SKILL.md gelesene Skill-Eigenschaften.
 
     Attributes:
-        name: Skill name in kebab-case (required)
-        description: What the skill does and when the model should use it (required)
-        license: License for the skill (optional)
-        compatibility: Compatibility information for the skill (optional)
-        allowed_tools: Tool patterns the skill requires (optional, experimental)
-        metadata: Key-value pairs for client-specific properties (defaults to
-            empty dict; omitted from to_dict() output when empty)
+        name: Skill-Name in kebab-case (erforderlich)
+        description: Was der Skill tut und wann das Modell ihn verwenden soll (erforderlich)
+        license: Lizenz des Skills (optional)
+        compatibility: Kompatibilitätsinformationen für den Skill (optional)
+        allowed_tools: Vom Skill benötigte Werkzeugmuster (optional, experimentell)
+        metadata: Schlüssel-Wert-Paare für clientspezifische Eigenschaften (standardmäßig
+            leeres Wörterbuch; wird bei leerem Inhalt aus der to_dict()-Ausgabe ausgelassen)
     """
 
     name: str
@@ -26,7 +26,7 @@ class SkillProperties:
     metadata: dict[str, str] = field(default_factory=dict)
 
     def to_dict(self) -> dict:
-        """Convert to dictionary, excluding None values."""
+        """In ein Wörterbuch umwandeln und None-Werte auslassen."""
         result = {"name": self.name, "description": self.description}
         if self.license is not None:
             result["license"] = self.license

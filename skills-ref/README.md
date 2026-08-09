@@ -1,14 +1,14 @@
 # skills-ref
 
-Reference library for Agent Skills.
+Referenzbibliothek für Agent Skills.
 
-> **Note:** This library is intended for demonstration purposes only. It is not meant to be used in production.
+> **Hinweis:** Diese Bibliothek dient ausschließlich zu Demonstrationszwecken und ist nicht für den produktiven Einsatz vorgesehen.
 
 ## Installation
 
 ### macOS / Linux
 
-Using pip:
+Mit pip:
 
 ```bash
 python -m venv .venv
@@ -16,7 +16,7 @@ source .venv/bin/activate
 pip install -e .
 ```
 
-Or using [uv](https://docs.astral.sh/uv/):
+Oder mit [uv](https://docs.astral.sh/uv/):
 
 ```bash
 uv sync
@@ -25,7 +25,7 @@ source .venv/bin/activate
 
 ### Windows
 
-Using pip (PowerShell):
+Mit pip (PowerShell):
 
 ```powershell
 python -m venv .venv
@@ -33,7 +33,7 @@ python -m venv .venv
 pip install -e .
 ```
 
-Using pip (Command Prompt):
+Mit pip (Eingabeaufforderung):
 
 ```cmd
 python -m venv .venv
@@ -41,53 +41,53 @@ python -m venv .venv
 pip install -e .
 ```
 
-Or using [uv](https://docs.astral.sh/uv/):
+Oder mit [uv](https://docs.astral.sh/uv/):
 
 ```powershell
 uv sync
 .venv\Scripts\Activate.ps1
 ```
 
-After installation, the `skills-ref` executable will be available on your `PATH` (within the activated virtual environment).
+Nach der Installation ist die ausführbare Datei `skills-ref` im `PATH` der aktivierten virtuellen Umgebung verfügbar.
 
-## Usage
+## Verwendung
 
 ### CLI
 
 ```bash
-# Validate a skill
+# Einen Skill validieren
 skills-ref validate path/to/skill
 
-# Read skill properties (outputs JSON)
+# Skill-Eigenschaften lesen (gibt JSON aus)
 skills-ref read-properties path/to/skill
 
-# Generate <available_skills> XML for agent prompts
+# <available_skills>-XML für Agent-Prompts erzeugen
 skills-ref to-prompt path/to/skill-a path/to/skill-b
 ```
 
-### Python API
+### Python-API
 
 ```python
 from pathlib import Path
 from skills_ref import validate, read_properties, to_prompt
 
-# Validate a skill directory
+# Ein Skill-Verzeichnis validieren
 problems = validate(Path("my-skill"))
 if problems:
-    print("Validation errors:", problems)
+    print("Validierungsfehler:", problems)
 
-# Read skill properties
+# Skill-Eigenschaften lesen
 props = read_properties(Path("my-skill"))
-print(f"Skill: {props.name} - {props.description}")
+print(f"Skill: {props.name} – {props.description}")
 
-# Generate prompt for available skills
+# Prompt für verfügbare Skills erzeugen
 prompt = to_prompt([Path("skill-a"), Path("skill-b")])
 print(prompt)
 ```
 
-## Agent Prompt Integration
+## Integration in Agent-Prompts
 
-Use `to-prompt` to generate the suggested `<available_skills>` XML block for your agent's system prompt. This format is recommended for Anthropic's models, but Skill Clients may choose to format it differently based on the model being used.
+Verwende `to-prompt`, um den empfohlenen `<available_skills>`-XML-Block für den System-Prompt deines Agenten zu erzeugen. Dieses Format wird für Anthropic-Modelle empfohlen; Skill-Clients können es abhängig vom verwendeten Modell auch anders formatieren.
 
 ```xml
 <available_skills>
@@ -96,7 +96,7 @@ Use `to-prompt` to generate the suggested `<available_skills>` XML block for you
 my-skill
 </name>
 <description>
-What this skill does and when to use it
+Was dieser Skill tut und wann er verwendet werden soll
 </description>
 <location>
 /path/to/my-skill/SKILL.md
@@ -105,8 +105,8 @@ What this skill does and when to use it
 </available_skills>
 ```
 
-The `<location>` element tells the agent where to find the full skill instructions.
+Das Element `<location>` teilt dem Agenten mit, wo die vollständigen Skill-Anweisungen zu finden sind.
 
-## License
+## Lizenz
 
 Apache 2.0

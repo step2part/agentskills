@@ -1,4 +1,4 @@
-"""Reference library for Agent Skills."""
+"""Referenzbibliothek für Agent Skills."""
 
 from .errors import ParseError, SkillError, ValidationError
 from .models import SkillProperties

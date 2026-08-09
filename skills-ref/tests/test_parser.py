@@ -1,4 +1,4 @@
-"""Tests for parser module."""
+"""Tests für das Parser-Modul."""
 
 import pytest
 
@@ -126,7 +126,7 @@ Body
 
 
 def test_find_skill_md_prefers_uppercase(tmp_path):
-    """SKILL.md should be preferred over skill.md when both exist."""
+    """SKILL.md sollte bevorzugt werden, wenn beide Dateien vorhanden sind."""
     skill_dir = tmp_path / "my-skill"
     skill_dir.mkdir()
     (skill_dir / "SKILL.md").write_text("uppercase")
@@ -137,18 +137,18 @@ def test_find_skill_md_prefers_uppercase(tmp_path):
 
 
 def test_find_skill_md_accepts_lowercase(tmp_path):
-    """skill.md should be accepted when SKILL.md doesn't exist."""
+    """skill.md sollte akzeptiert werden, wenn SKILL.md nicht existiert."""
     skill_dir = tmp_path / "my-skill"
     skill_dir.mkdir()
     (skill_dir / "skill.md").write_text("lowercase")
     result = find_skill_md(skill_dir)
     assert result is not None
-    # Check case-insensitively since some filesystems are case-insensitive
+    # Ohne Beachtung der Groß-/Kleinschreibung prüfen, da manche Dateisysteme dies ignorieren.
     assert result.name.lower() == "skill.md"
 
 
 def test_find_skill_md_returns_none_when_missing(tmp_path):
-    """find_skill_md should return None when no skill.md exists."""
+    """find_skill_md sollte None zurückgeben, wenn kein skill.md existiert."""
     skill_dir = tmp_path / "my-skill"
     skill_dir.mkdir()
     result = find_skill_md(skill_dir)
@@ -156,7 +156,7 @@ def test_find_skill_md_returns_none_when_missing(tmp_path):
 
 
 def test_read_properties_with_lowercase_skill_md(tmp_path):
-    """read_properties should work with lowercase skill.md."""
+    """read_properties sollte mit dem kleingeschriebenen skill.md funktionieren."""
     skill_dir = tmp_path / "my-skill"
     skill_dir.mkdir()
     (skill_dir / "skill.md").write_text("""---
@@ -171,7 +171,7 @@ description: A test skill
 
 
 def test_read_with_allowed_tools(tmp_path):
-    """allowed-tools should be parsed into SkillProperties."""
+    """allowed-tools sollte in SkillProperties geparst werden."""
     skill_dir = tmp_path / "my-skill"
     skill_dir.mkdir()
     (skill_dir / "SKILL.md").write_text("""---
@@ -183,6 +183,6 @@ Body
 """)
     props = read_properties(skill_dir)
     assert props.allowed_tools == "Bash(jq:*) Bash(git:*)"
-    # Verify to_dict outputs as "allowed-tools" (hyphenated)
+    # Prüfen, dass to_dict als "allowed-tools" (mit Bindestrich) ausgibt.
     d = props.to_dict()
     assert d["allowed-tools"] == "Bash(jq:*) Bash(git:*)"

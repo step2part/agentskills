@@ -1,17 +1,17 @@
-# Development
+# Entwicklung
 
-## Code Quality
+## Codequalität
 
-Format and lint with ruff:
+Formatieren und linten mit ruff:
 
 ```bash
 uv run ruff format .
 uv run ruff check --fix .
 ```
 
-## Testing
+## Tests
 
-Run tests with pytest:
+Tests mit pytest ausführen:
 
 ```bash
 uv run pytest

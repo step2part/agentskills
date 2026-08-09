@@ -1,4 +1,4 @@
-"""Generate <available_skills> XML prompt block for agent system prompts."""
+"""<available_skills>-XML-Prompt-Block für System-Prompts von Agenten erzeugen."""
 
 import html
 from pathlib import Path
@@ -7,18 +7,18 @@ from .parser import find_skill_md, read_properties
 
 
 def to_prompt(skill_dirs: list[Path]) -> str:
-    """Generate the <available_skills> XML block for inclusion in agent prompts.
+    """Den <available_skills>-XML-Block zum Einfügen in Agent-Prompts erzeugen.
 
-    This XML format is what Anthropic uses and recommends for Claude models.
-    Skill Clients may format skill information differently to suit their
-    models or preferences.
+    Dieses XML-Format wird von Anthropic verwendet und für Claude-Modelle empfohlen.
+    Skill-Clients können Skill-Informationen passend zu ihren Modellen
+    oder Präferenzen anders formatieren.
 
     Args:
-        skill_dirs: List of paths to skill directories
+        skill_dirs: Liste der Pfade zu Skill-Verzeichnissen
 
     Returns:
-        XML string with <available_skills> block containing each skill's
-        name, description, and location.
+        XML-Zeichenkette mit einem <available_skills>-Block, der für jeden
+        Skill Name, Beschreibung und Speicherort enthält.
 
     Example output:
         <available_skills>

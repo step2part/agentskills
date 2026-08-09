@@ -1,1 +1,1 @@
-"""Tests for skills-ref library."""
+"""Tests für die skills-ref-Bibliothek."""

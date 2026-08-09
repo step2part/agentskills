@@ -1,38 +1,38 @@
 ---
-title: "Integrate skills into your agent"
-sidebarTitle: "Integrate skills"
-description: "How to add Agent Skills support to your agent or tool."
+title: "Skills in deinen Agenten integrieren"
+sidebarTitle: "Skills integrieren"
+description: "So fügst du deinem Agenten oder Werkzeug Unterstützung für Agent Skills hinzu."
 ---
 
-This guide explains how to add skills support to an AI agent or development tool.
+Diese Anleitung erklärt, wie du einem KI-Agenten oder Entwicklungswerkzeug Unterstützung für Skills hinzufügst.
 
-## Integration approaches
+## Integrationsansätze
 
-The two main approaches to integrating skills are:
+Für die Integration von Skills gibt es zwei Hauptansätze:
 
-**Filesystem-based agents** operate within a computer environment (bash/unix) and represent the most capable option. Skills are activated when models issue shell commands like `cat /path/to/my-skill/SKILL.md`. Bundled resources are accessed through shell commands.
+**Dateisystembasierte Agenten** arbeiten in einer Computerumgebung (bash/Unix) und bieten die leistungsfähigste Option. Skills werden aktiviert, wenn Modelle Shell-Befehle wie `cat /path/to/my-skill/SKILL.md` ausführen. Gebündelte Ressourcen werden über Shell-Befehle abgerufen.
 
-**Tool-based agents** function without a dedicated computer environment. Instead, they implement tools allowing models to trigger skills and access bundled assets. The specific tool implementation is up to the developer.
+**Toolbasierte Agenten** funktionieren ohne eigene Computerumgebung. Stattdessen implementieren sie Werkzeuge, mit denen Modelle Skills aktivieren und gebündelte Assets abrufen können. Die konkrete Implementierung liegt beim Entwickler.
 
-## Overview
+## Übersicht
 
-A skills-compatible agent needs to:
+Ein Skill-kompatibler Agent muss:
 
-1. **Discover** skills in configured directories
-2. **Load metadata** (name and description) at startup
-3. **Match** user tasks to relevant skills
-4. **Activate** skills by loading full instructions
-5. **Execute** scripts and access resources as needed
+1. Skills in konfigurierten Verzeichnissen **entdecken**
+2. Beim Start die **Metadaten laden** (`name` und `description`)
+3. Benutzeraufgaben passenden Skills **zuordnen**
+4. Skills durch Laden der vollständigen Anweisungen **aktivieren**
+5. Bei Bedarf Skripte **ausführen** und auf Ressourcen **zugreifen**
 
-## Skill discovery
+## Skills entdecken
 
-Skills are folders containing a `SKILL.md` file. Your agent should scan configured directories for valid skills.
+Skills sind Ordner, die eine `SKILL.md`-Datei enthalten. Dein Agent sollte die konfigurierten Verzeichnisse nach gültigen Skills durchsuchen.
 
-## Loading metadata
+## Metadaten laden
 
-At startup, parse only the frontmatter of each `SKILL.md` file. This keeps initial context usage low.
+Lese beim Start nur das Frontmatter jeder `SKILL.md`-Datei ein. So bleibt der anfängliche Kontextverbrauch gering.
 
-### Parsing frontmatter
+### Frontmatter parsen
 
 ```
 function parseMetadata(skillPath):
@@ -46,54 +46,54 @@ function parseMetadata(skillPath):
     }
 ```
 
-### Injecting into context
+### In den Kontext einfügen
 
-Include skill metadata in the system prompt so the model knows what skills are available. 
+Füge die Skill-Metadaten in den System-Prompt ein, damit das Modell weiß, welche Skills verfügbar sind.
 
-Follow your platform's guidance for system prompt updates. For example, for Claude models, the recommended format uses XML:
+Befolge die Vorgaben deiner Plattform für Änderungen am System-Prompt. Für Claude-Modelle wird beispielsweise das folgende XML-Format empfohlen:
 
 ```xml
 <available_skills>
   <skill>
     <name>pdf-processing</name>
-    <description>Extracts text and tables from PDF files, fills forms, merges documents.</description>
+    <description>Extrahiert Text und Tabellen aus PDF-Dateien, füllt Formulare aus und führt Dokumente zusammen.</description>
     <location>/path/to/skills/pdf-processing/SKILL.md</location>
   </skill>
   <skill>
     <name>data-analysis</name>
-    <description>Analyzes datasets, generates charts, and creates summary reports.</description>
+    <description>Analysiert Datensätze, erzeugt Diagramme und erstellt zusammenfassende Berichte.</description>
     <location>/path/to/skills/data-analysis/SKILL.md</location>
   </skill>
 </available_skills>
 ```
 
-For filesystem-based agents, include the `location` field with the absolute path to the SKILL.md file. For tool-based agents, the location can be omitted.
+Bei dateisystembasierten Agenten muss das Feld `location` den absoluten Pfad zur `SKILL.md`-Datei enthalten. Bei toolbasierten Agenten kann `location` entfallen.
 
-Keep metadata concise. Each skill should add roughly 50-100 tokens to the context.
+Halte die Metadaten kurz. Jeder Skill sollte ungefähr 50–100 Tokens zum Kontext hinzufügen.
 
-## Security considerations
+## Sicherheitsaspekte
 
-Script execution introduces security risks. Consider:
+Die Ausführung von Skripten birgt Sicherheitsrisiken. Berücksichtige:
 
-- **Sandboxing**: Run scripts in isolated environments
-- **Allowlisting**: Only execute scripts from trusted skills
-- **Confirmation**: Ask users before running potentially dangerous operations
-- **Logging**: Record all script executions for auditing
+- **Sandboxing**: Skripte in isolierten Umgebungen ausführen
+- **Allowlisting**: Nur Skripte aus vertrauenswürdigen Skills ausführen
+- **Bestätigung**: Vor potenziell gefährlichen Vorgängen den Benutzer fragen
+- **Protokollierung**: Alle Skriptausführungen für Audits aufzeichnen
 
-## Reference implementation
+## Referenzimplementierung
 
-The [skills-ref](https://github.com/agentskills/agentskills/tree/main/skills-ref) library provides Python utilities and a CLI for working with skills.
+Die Bibliothek [skills-ref](https://github.com/agentskills/agentskills/tree/main/skills-ref) stellt Python-Hilfsfunktionen und eine CLI für die Arbeit mit Skills bereit.
 
-For example:
+Beispiele:
 
-**Validate a skill directory:** 
+**Ein Skill-Verzeichnis validieren:**
 ```
 skills-ref validate <path>
 ```
 
-**Generate `<available_skills>` XML for agent prompts:**
+**`<available_skills>`-XML für Agent-Prompts erzeugen:**
 ```
 skills-ref to-prompt <path>...
 ```
 
-Use the library source code as a reference implementation.
+Verwende den Quellcode der Bibliothek als Referenzimplementierung.

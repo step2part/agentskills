@@ -1,21 +1,25 @@
 # Agent Skills
 
-[Agent Skills](https://agentskills.io) are a simple, open format for giving agents new capabilities and expertise.
+[Agent Skills](https://agentskills.io) sind ein einfaches, offenes Format, mit dem Agenten neue Fähigkeiten und Fachwissen erhalten.
 
-Skills are folders of instructions, scripts, and resources that agents can discover and use to perform better at specific tasks. Write once, use everywhere.
+Skills sind Ordner mit Anweisungen, Skripten und Ressourcen, die Agenten entdecken und für bestimmte Aufgaben nutzen können. Einmal schreiben, überall verwenden.
 
-## Getting Started
+## Erste Schritte
 
-- [Documentation](https://agentskills.io) - Guides and tutorials
-- [Specification](https://agentskills.io/specification) - Format details
-- [Example Skills](https://github.com/anthropics/skills) - See what's possible
+- [Dokumentation](https://agentskills.io) – Anleitungen und Tutorials
+- [Spezifikation](https://agentskills.io/specification) – Details zum Format
+- [Beispiel-Skills](https://github.com/anthropics/skills) – Beispiele ansehen
 
-This repo contains the specification, documentation, and reference SDK. Also see a list of example skills [here](https://github.com/anthropics/skills).
+Dieses Repository enthält die Spezifikation, die Dokumentation und das Referenz-SDK. Eine Liste mit Beispiel-Skills findest du [hier](https://github.com/anthropics/skills).
 
-## About
+## Persönliche Skill-Sammlung
 
-Agent Skills is an open format maintained by [Anthropic](https://anthropic.com) and open to contributions from the community.
+Dieses Repository enthält außerdem eine portable persönliche Skill-Sammlung in [`skills/`](skills/). Verwende [`templates/`](templates/), um neue Skills zu erstellen, und [`prompts/`](prompts/), um Erweiterungsprompts für die spätere Umsetzung zu sammeln.
 
-## License
+## Über dieses Projekt
 
-Code in this repository is licensed under [Apache 2.0](LICENSE). Documentation is licensed under [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/). See individual directories for details.
+Agent Skills ist ein von [Anthropic](https://anthropic.com) gepflegtes, offenes Format, zu dem die Community beitragen kann.
+
+## Lizenz
+
+Der Code in diesem Repository steht unter der Lizenz [Apache 2.0](LICENSE). Die Dokumentation steht unter [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/). Einzelheiten findest du in den jeweiligen Verzeichnissen.

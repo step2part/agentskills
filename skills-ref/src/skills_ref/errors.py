@@ -1,23 +1,23 @@
-"""Skill-related exceptions."""
+"""Ausnahmen im Zusammenhang mit Skills."""
 
 
 class SkillError(Exception):
-    """Base exception for all skill-related errors."""
+    """Basisausnahme für alle skillbezogenen Fehler."""
 
     pass
 
 
 class ParseError(SkillError):
-    """Raised when SKILL.md parsing fails."""
+    """Wird ausgelöst, wenn das Parsen von SKILL.md fehlschlägt."""
 
     pass
 
 
 class ValidationError(SkillError):
-    """Raised when skill properties are invalid.
+    """Wird ausgelöst, wenn Skill-Eigenschaften ungültig sind.
 
     Attributes:
-        errors: List of validation error messages (may contain just one)
+        errors: Liste der Validierungsfehlermeldungen (kann nur einen Eintrag enthalten)
     """
 
     def __init__(self, message: str, errors: list[str] | None = None):

@@ -1,4 +1,4 @@
-"""Tests for validator module."""
+"""Tests für das Validator-Modul."""
 
 from skills_ref.validator import validate
 
@@ -52,7 +52,7 @@ Body
 
 
 def test_name_too_long(tmp_path):
-    long_name = "a" * 70  # Exceeds 64 char limit
+    long_name = "a" * 70  # Überschreitet das Limit von 64 Zeichen.
     skill_dir = tmp_path / long_name
     skill_dir.mkdir()
     (skill_dir / "SKILL.md").write_text(f"""---
@@ -148,7 +148,7 @@ Body
 
 
 def test_allowed_tools_accepted(tmp_path):
-    """allowed-tools is accepted (experimental feature)."""
+    """allowed-tools wird akzeptiert (experimentelle Funktion)."""
     skill_dir = tmp_path / "my-skill"
     skill_dir.mkdir()
     (skill_dir / "SKILL.md").write_text("""---
@@ -163,7 +163,7 @@ Body
 
 
 def test_i18n_chinese_name(tmp_path):
-    """Chinese characters are allowed in skill names."""
+    """Chinesische Zeichen sind in Skill-Namen erlaubt."""
     skill_dir = tmp_path / "技能"
     skill_dir.mkdir()
     (skill_dir / "SKILL.md").write_text("""---
@@ -177,7 +177,7 @@ Body
 
 
 def test_i18n_russian_name_with_hyphens(tmp_path):
-    """Russian names with hyphens are allowed."""
+    """Russische Namen mit Bindestrichen sind erlaubt."""
     skill_dir = tmp_path / "мой-навык"
     skill_dir.mkdir()
     (skill_dir / "SKILL.md").write_text("""---
@@ -191,7 +191,7 @@ Body
 
 
 def test_i18n_russian_lowercase_valid(tmp_path):
-    """Russian lowercase names should be accepted."""
+    """Kleingeschriebene russische Namen sollten akzeptiert werden."""
     skill_dir = tmp_path / "навык"
     skill_dir.mkdir()
     (skill_dir / "SKILL.md").write_text("""---
@@ -205,7 +205,7 @@ Body
 
 
 def test_i18n_russian_uppercase_rejected(tmp_path):
-    """Russian uppercase names should be rejected."""
+    """Großgeschriebene russische Namen sollten abgelehnt werden."""
     skill_dir = tmp_path / "НАВЫК"
     skill_dir.mkdir()
     (skill_dir / "SKILL.md").write_text("""---
@@ -219,7 +219,7 @@ Body
 
 
 def test_description_too_long(tmp_path):
-    """Description exceeding 1024 chars should fail."""
+    """Eine Beschreibung mit mehr als 1024 Zeichen sollte fehlschlagen."""
     skill_dir = tmp_path / "my-skill"
     skill_dir.mkdir()
     long_desc = "x" * 1100
@@ -234,7 +234,7 @@ Body
 
 
 def test_valid_compatibility(tmp_path):
-    """Valid compatibility field should be accepted."""
+    """Ein gültiges compatibility-Feld sollte akzeptiert werden."""
     skill_dir = tmp_path / "my-skill"
     skill_dir.mkdir()
     (skill_dir / "SKILL.md").write_text("""---
@@ -249,7 +249,7 @@ Body
 
 
 def test_compatibility_too_long(tmp_path):
-    """Compatibility exceeding 500 chars should fail."""
+    """Eine Kompatibilität mit mehr als 500 Zeichen sollte fehlschlagen."""
     skill_dir = tmp_path / "my-skill"
     skill_dir.mkdir()
     long_compat = "x" * 550
@@ -265,19 +265,19 @@ Body
 
 
 def test_nfkc_normalization(tmp_path):
-    """Skill names are NFKC normalized before validation.
+    """Skill-Namen werden vor der Validierung mit NFKC normalisiert.
 
-    The name 'café' can be represented two ways:
-    - Precomposed: 'café' (4 chars, 'é' is U+00E9)
-    - Decomposed: 'café' (5 chars, 'e' + combining acute U+0301)
+    Der Name 'café' kann auf zwei Arten dargestellt werden:
+    - Vorkomponiert: 'café' (4 Zeichen, 'é' ist U+00E9)
+    - Zerlegt: 'café' (5 Zeichen, 'e' + kombinierendes Akut U+0301)
 
-    NFKC normalizes both to the precomposed form.
+    NFKC normalisiert beide Formen in die vorkomponierte Form.
     """
-    # Use decomposed form: 'cafe' + combining acute accent (U+0301)
-    decomposed_name = "cafe\u0301"  # 'café' with combining accent
-    composed_name = "café"  # precomposed form
+    # Zerlegte Form verwenden: 'cafe' + kombinierendes Akut (U+0301)
+    decomposed_name = "cafe\u0301"  # 'café' mit kombinierendem Akut
+    composed_name = "café"  # vorkomponierte Form
 
-    # Directory uses composed form, SKILL.md uses decomposed - should match after normalization
+    # Verzeichnis verwendet die vorkomponierte Form, SKILL.md die zerlegte – nach der Normalisierung sollte es übereinstimmen.
     skill_dir = tmp_path / composed_name
     skill_dir.mkdir()
     (skill_dir / "SKILL.md").write_text(f"""---

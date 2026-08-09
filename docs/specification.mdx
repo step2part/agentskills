@@ -1,42 +1,42 @@
 ---
-title: "Specification"
-description: "The complete format specification for Agent Skills."
+title: "Spezifikation"
+description: "Die vollständige Formatspezifikation für Agent Skills."
 ---
 
-This document defines the Agent Skills format.
+Dieses Dokument definiert das Agent-Skills-Format.
 
-## Directory structure
+## Verzeichnisstruktur
 
-A skill is a directory containing at minimum a `SKILL.md` file:
+Ein Skill ist ein Verzeichnis, das mindestens eine `SKILL.md`-Datei enthält:
 
-```
+```text
 skill-name/
-└── SKILL.md          # Required
+└── SKILL.md          # Erforderlich
 ```
 
 <Tip>
-You can optionally include [additional directories](#optional-directories) such as `scripts/`, `references/`, and `assets/` to support your skill.
+Du kannst zur Unterstützung deines Skills optional [weitere Verzeichnisse](#optionale-verzeichnisse) wie `scripts/`, `references/` und `assets/` einbinden.
 </Tip>
 
-## SKILL.md format
+## Format von SKILL.md
 
-The `SKILL.md` file must contain YAML frontmatter followed by Markdown content.
+Die Datei `SKILL.md` muss YAML-Frontmatter gefolgt von Markdown-Inhalt enthalten.
 
-### Frontmatter (required)
+### Frontmatter (erforderlich)
 
 ```yaml
 ---
 name: skill-name
-description: A description of what this skill does and when to use it.
+description: Eine Beschreibung dessen, was dieser Skill tut und wann er verwendet werden soll.
 ---
 ```
 
-With optional fields:
+Mit optionalen Feldern:
 
 ```yaml
 ---
 name: pdf-processing
-description: Extract text and tables from PDF files, fill forms, merge documents.
+description: Text und Tabellen aus PDF-Dateien extrahieren, Formulare ausfüllen und Dokumente zusammenführen.
 license: Apache-2.0
 metadata:
   author: example-org
@@ -44,25 +44,27 @@ metadata:
 ---
 ```
 
-| Field | Required | Constraints |
+| Feld | Erforderlich | Einschränkungen |
 |-------|----------|-------------|
-| `name` | Yes | Max 64 characters. Lowercase letters, numbers, and hyphens only. Must not start or end with a hyphen. |
-| `description` | Yes | Max 1024 characters. Non-empty. Describes what the skill does and when to use it. |
-| `license` | No | License name or reference to a bundled license file. |
-| `compatibility` | No | Max 500 characters. Indicates environment requirements (intended product, system packages, network access, etc.). |
-| `metadata` | No | Arbitrary key-value mapping for additional metadata. |
-| `allowed-tools` | No | Space-delimited list of pre-approved tools the skill may use. (Experimental) |
+| `name` | Ja | Maximal 64 Zeichen. Nur Kleinbuchstaben, Ziffern und Bindestriche. Darf nicht mit einem Bindestrich beginnen oder enden. |
+| `description` | Ja | Maximal 1024 Zeichen. Nicht leer. Beschreibt, was der Skill tut und wann er verwendet werden soll. |
+| `license` | Nein | Lizenzname oder Verweis auf eine gebündelte Lizenzdatei. |
+| `compatibility` | Nein | Maximal 500 Zeichen. Gibt Anforderungen an die Umgebung an (vorgesehenes Produkt, Systempakete, Netzwerkzugriff usw.). |
+| `metadata` | Nein | Beliebige Schlüssel-Wert-Zuordnung für zusätzliche Metadaten. |
+| `allowed-tools` | Nein | Durch Leerzeichen getrennte Liste vorab genehmigter Werkzeuge, die der Skill verwenden darf. (Experimentell) |
 
-#### `name` field
+#### Feld `name`
 
-The required `name` field:
-- Must be 1-64 characters
-- May only contain unicode lowercase alphanumeric characters and hyphens (`a-z` and `-`)
-- Must not start or end with `-`
-- Must not contain consecutive hyphens (`--`)
-- Must match the parent directory name
+Das erforderliche Feld `name`:
 
-Valid examples:
+- Muss 1–64 Zeichen lang sein.
+- Darf nur Unicode-Kleinbuchstaben, alphanumerische Zeichen und Bindestriche (`a-z` und `-`) enthalten.
+- Darf nicht mit `-` beginnen oder enden.
+- Darf keine aufeinanderfolgenden Bindestriche (`--`) enthalten.
+- Muss mit dem Namen des übergeordneten Verzeichnisses übereinstimmen.
+
+Gültige Beispiele:
+
 ```yaml
 name: pdf-processing
 ```
@@ -73,156 +75,172 @@ name: data-analysis
 name: code-review
 ```
 
-Invalid examples:
+Ungültige Beispiele:
+
 ```yaml
-name: PDF-Processing  # uppercase not allowed
+name: PDF-Processing  # Großbuchstaben sind nicht erlaubt
 ```
 ```yaml
-name: -pdf  # cannot start with hyphen
+name: -pdf  # darf nicht mit Bindestrich beginnen
 ```
 ```yaml
-name: pdf--processing  # consecutive hyphens not allowed
+name: pdf--processing  # aufeinanderfolgende Bindestriche sind nicht erlaubt
 ```
 
-#### `description` field
+#### Feld `description`
 
-The required `description` field:
-- Must be 1-1024 characters
-- Should describe both what the skill does and when to use it
-- Should include specific keywords that help agents identify relevant tasks
+Das erforderliche Feld `description`:
 
-Good example:
+- Muss 1–1024 Zeichen lang sein.
+- Sollte sowohl beschreiben, was der Skill tut, als auch wann er verwendet werden soll.
+- Sollte konkrete Schlüsselwörter enthalten, die Agenten beim Erkennen passender Aufgaben helfen.
+
+Gutes Beispiel:
+
 ```yaml
-description: Extracts text and tables from PDF files, fills PDF forms, and merges multiple PDFs. Use when working with PDF documents or when the user mentions PDFs, forms, or document extraction.
+description: Extrahiert Text und Tabellen aus PDF-Dateien, füllt PDF-Formulare aus und führt mehrere PDFs zusammen. Verwende diesen Skill bei der Arbeit mit PDF-Dokumenten oder wenn der Benutzer PDFs, Formulare oder Dokumentextraktion erwähnt.
 ```
 
-Poor example:
+Schlechtes Beispiel:
+
 ```yaml
-description: Helps with PDFs.
+description: Hilft bei PDFs.
 ```
 
-#### `license` field
+#### Feld `license`
 
-The optional `license` field:
-- Specifies the license applied to the skill
-- We recommend keeping it short (either the name of a license or the name of a bundled license file)
+Das optionale Feld `license`:
 
-Example:
+- Gibt die für den Skill geltende Lizenz an.
+- Sollte möglichst kurz gehalten werden (entweder als Lizenzname oder als Name einer gebündelten Lizenzdatei).
+
+Beispiel:
+
 ```yaml
-license: Proprietary. LICENSE.txt has complete terms
+license: Proprietary. Die vollständigen Bedingungen stehen in LICENSE.txt
 ```
 
-#### `compatibility` field
+#### Feld `compatibility`
 
-The optional `compatibility` field:
-- Must be 1-500 characters if provided
-- Should only be included if your skill has specific environment requirements
-- Can indicate intended product, required system packages, network access needs, etc.
+Das optionale Feld `compatibility`:
 
-Examples:
+- Muss, falls vorhanden, 1–500 Zeichen lang sein.
+- Sollte nur aufgenommen werden, wenn der Skill bestimmte Anforderungen an die Umgebung hat.
+- Kann das vorgesehene Produkt, erforderliche Systempakete, benötigten Netzwerkzugriff usw. angeben.
+
+Beispiele:
+
 ```yaml
-compatibility: Designed for Claude Code (or similar products)
+compatibility: Für Claude Code oder ähnliche Produkte entwickelt
 ```
 ```yaml
-compatibility: Requires git, docker, jq, and access to the internet
+compatibility: Erfordert git, docker, jq und Internetzugriff
 ```
 
 <Note>
-Most skills do not need the `compatibility` field.
+Die meisten Skills benötigen das Feld `compatibility` nicht.
 </Note>
 
-#### `metadata` field
+#### Feld `metadata`
 
-The optional `metadata` field:
-- A map from string keys to string values
-- Clients can use this to store additional properties not defined by the Agent Skills spec
-- We recommend making your key names reasonably unique to avoid accidental conflicts
+Das optionale Feld `metadata`:
 
-Example:
+- Ist eine Zuordnung von Zeichenketten-Schlüsseln zu Zeichenketten-Werten.
+- Kann von Clients verwendet werden, um zusätzliche, nicht in der Agent-Skills-Spezifikation definierte Eigenschaften zu speichern.
+- Sollte möglichst eindeutige Schlüsselnamen verwenden, um versehentliche Konflikte zu vermeiden.
+
+Beispiel:
+
 ```yaml
 metadata:
   author: example-org
   version: "1.0"
 ```
 
-#### `allowed-tools` field
+#### Feld `allowed-tools`
 
-The optional `allowed-tools` field:
-- A space-delimited list of tools that are pre-approved to run
-- Experimental. Support for this field may vary between agent implementations
+Das optionale Feld `allowed-tools`:
 
-Example:
+- Ist eine durch Leerzeichen getrennte Liste von Werkzeugen, deren Ausführung vorab genehmigt wurde.
+- Ist experimentell. Die Unterstützung kann je nach Agent-Implementierung variieren.
+
+Beispiel:
+
 ```yaml
 allowed-tools: Bash(git:*) Bash(jq:*) Read
 ```
 
-### Body content
+### Inhalt des Hauptteils
 
-The Markdown body after the frontmatter contains the skill instructions. There are no format restrictions. Write whatever helps agents perform the task effectively.
+Der Markdown-Hauptteil nach dem Frontmatter enthält die Skill-Anweisungen. Es gibt keine Formatvorgaben. Schreibe alles, was Agenten hilft, die Aufgabe wirksam zu erledigen.
 
-Recommended sections:
-- Step-by-step instructions
-- Examples of inputs and outputs
-- Common edge cases
+Empfohlene Abschnitte:
 
-Note that the agent will load this entire file once it's decided to activate a skill. Consider splitting longer `SKILL.md` content into referenced files.
+- Schritt-für-Schritt-Anweisungen
+- Beispiele für Ein- und Ausgaben
+- Häufige Sonderfälle
 
-## Optional directories
+Beachte, dass der Agent die gesamte Datei lädt, sobald er sich für die Aktivierung eines Skills entschieden hat. Teile längere Inhalte von `SKILL.md` daher in referenzierte Dateien auf.
+
+## Optionale Verzeichnisse
 
 ### scripts/
 
-Contains executable code that agents can run. Scripts should:
-- Be self-contained or clearly document dependencies
-- Include helpful error messages
-- Handle edge cases gracefully
+Enthält ausführbaren Code, den Agenten ausführen können. Skripte sollten:
 
-Supported languages depend on the agent implementation. Common options include Python, Bash, and JavaScript.
+- eigenständig sein oder ihre Abhängigkeiten klar dokumentieren,
+- hilfreiche Fehlermeldungen ausgeben,
+- Sonderfälle robust behandeln.
+
+Die unterstützten Sprachen hängen von der Agent-Implementierung ab. Häufige Optionen sind Python, Bash und JavaScript.
 
 ### references/
 
-Contains additional documentation that agents can read when needed:
-- `REFERENCE.md` - Detailed technical reference
-- `FORMS.md` - Form templates or structured data formats
-- Domain-specific files (`finance.md`, `legal.md`, etc.)
+Enthält zusätzliche Dokumentation, die Agenten bei Bedarf lesen können:
 
-Keep individual [reference files](#file-references) focused. Agents load these on demand, so smaller files mean less use of context.
+- `REFERENCE.md` – Detaillierte technische Referenz
+- `FORMS.md` – Formularvorlagen oder strukturierte Datenformate
+- Domänenspezifische Dateien (`finance.md`, `legal.md` usw.)
+
+Halte einzelne [Referenzdateien](#dateiverweise) fokussiert. Agenten laden sie bei Bedarf, daher verbrauchen kleinere Dateien weniger Kontext.
 
 ### assets/
 
-Contains static resources:
-- Templates (document templates, configuration templates)
-- Images (diagrams, examples)
-- Data files (lookup tables, schemas)
+Enthält statische Ressourcen:
 
-## Progressive disclosure
+- Vorlagen (Dokumentvorlagen, Konfigurationsvorlagen)
+- Bilder (Diagramme, Beispiele)
+- Datendateien (Nachschlagetabellen, Schemata)
 
-Skills should be structured for efficient use of context:
+## Progressive Offenlegung
 
-1. **Metadata** (~100 tokens): The `name` and `description` fields are loaded at startup for all skills
-2. **Instructions** (< 5000 tokens recommended): The full `SKILL.md` body is loaded when the skill is activated
-3. **Resources** (as needed): Files (e.g. those in `scripts/`, `references/`, or `assets/`) are loaded only when required
+Skills sollten für eine effiziente Kontextnutzung strukturiert sein:
 
-Keep your main `SKILL.md` under 500 lines. Move detailed reference material to separate files.
+1. **Metadaten** (~100 Tokens): Die Felder `name` und `description` werden beim Start für alle Skills geladen.
+2. **Anweisungen** (empfohlen: < 5000 Tokens): Der vollständige Hauptteil von `SKILL.md` wird bei der Aktivierung geladen.
+3. **Ressourcen** (bei Bedarf): Dateien, zum Beispiel aus `scripts/`, `references/` oder `assets/`, werden erst geladen, wenn sie benötigt werden.
 
-## File references
+Halte deine zentrale `SKILL.md` unter 500 Zeilen. Verschiebe ausführliche Referenzinformationen in separate Dateien.
 
-When referencing other files in your skill, use relative paths from the skill root:
+## Dateiverweise
+
+Verwende beim Verweisen auf andere Dateien in deinem Skill relative Pfade vom Skill-Stammverzeichnis aus:
 
 ```markdown
-See [the reference guide](references/REFERENCE.md) for details.
+Siehe [die Referenzanleitung](references/REFERENCE.md) für Details.
 
-Run the extraction script:
+Führe das Extraktionsskript aus:
 scripts/extract.py
 ```
 
-Keep file references one level deep from `SKILL.md`. Avoid deeply nested reference chains.
+Halte Dateiverweise von `SKILL.md` aus auf einer Ebene. Vermeide tief verschachtelte Referenzketten.
 
-## Validation
+## Validierung
 
-Use the [skills-ref](https://github.com/agentskills/agentskills/tree/main/skills-ref) reference library to validate your skills:
+Verwende die [skills-ref](https://github.com/agentskills/agentskills/tree/main/skills-ref)-Referenzbibliothek, um deine Skills zu validieren:
 
 ```bash
 skills-ref validate ./my-skill
 ```
 
-This checks that your `SKILL.md` frontmatter is valid and follows all naming conventions.
+Damit wird geprüft, ob das Frontmatter deiner `SKILL.md` gültig ist und alle Namenskonventionen einhält.

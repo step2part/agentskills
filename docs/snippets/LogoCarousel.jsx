@@ -1,10 +1,10 @@
 {/*
-  LogoCarousel component for the Agent Skills documentation.
-  Shuffles logos on each page load for fair exposure.
+  LogoCarousel-Komponente für die Agent-Skills-Dokumentation.
+  Mischt die Logos bei jedem Laden der Seite für eine faire Darstellung.
 
-  To add a new logo:
-  1. Add logo files to /images/logos/[logo-name]/
-  2. Add entry to the logos array below
+  So fügst du ein neues Logo hinzu:
+  1. Logo-Dateien nach /images/logos/[logo-name]/ hinzufügen
+  2. Einen Eintrag zum folgenden Logos-Array hinzufügen
 */}
 export const LogoCarousel = () => {
   const logos = [
@@ -37,7 +37,7 @@ export const LogoCarousel = () => {
     { name: "Qodo", url: "https://www.qodo.ai/", lightSrc: "/images/logos/qodo/qodo-logo-light.png", darkSrc: "/images/logos/qodo/qodo-logo-dark.svg" },
   ];
 
-  /* Shuffle logos on component mount */
+  /* Logos beim Einhängen der Komponente mischen */
   const [shuffled, setShuffled] = useState(logos);
 
   useEffect(() => {

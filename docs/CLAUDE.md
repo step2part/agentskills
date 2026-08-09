@@ -1,29 +1,29 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository. The project defines an open format for teaching AI agents specialized workflows through SKILL.md files.
+Diese Datei enthält Hinweise für Claude Code (claude.ai/code) bei der Arbeit mit dem Code in diesem Repository. Das Projekt definiert ein offenes Format, mit dem sich KI-Agenten über `SKILL.md`-Dateien spezialisierte Arbeitsabläufe vermitteln lassen.
 
-## Documentation
+## Dokumentation
 
-The Agent Skills documentation site, defined in the `docs/` directory, is built with [Mintlify](https://mintlify.com). 
+Die im Verzeichnis `docs/` definierte Agent-Skills-Dokumentationsseite wird mit [Mintlify](https://mintlify.com) erstellt.
 
-### Quick Start Commands
+### Schnellstartbefehle
 
 ```bash
-# Install Mintlify CLI (required for local development)
+# Mintlify-CLI installieren (für die lokale Entwicklung erforderlich)
 npm i -g mint
 
-# Run local development server (run from /docs directory)
+# Lokalen Entwicklungsserver starten (aus dem Verzeichnis /docs ausführen)
 cd docs && mint dev
 
-# Update Mintlify CLI if dev server issues occur
+# Mintlify-CLI aktualisieren, wenn Probleme mit dem Entwicklungsserver auftreten
 mint update
 ```
 
-Local preview available at `http://localhost:3000`
+Die lokale Vorschau ist unter `http://localhost:3000` verfügbar.
 
-### Development Notes
+### Hinweise zur Entwicklung
 
-- **Navigation**: Defined in `docs/docs.json` under `navigation.pages` array
-- **Adding pages**: Create new `.mdx` file in `/docs`, add filename (without extension) to navigation
-- **Deployment**: Automatic on push to `main` branch
-- **Troubleshooting**: If page shows 404, ensure you're running `mint dev` from directory containing `docs.json`
+- **Navigation**: In `docs/docs.json` im Array `navigation.pages` definiert
+- **Seiten hinzufügen**: Eine neue `.mdx`-Datei in `/docs` erstellen und den Dateinamen ohne Erweiterung zur Navigation hinzufügen
+- **Deployment**: Erfolgt automatisch beim Push in den Branch `main`
+- **Fehlerbehebung**: Wenn eine Seite 404 anzeigt, stelle sicher, dass `mint dev` aus dem Verzeichnis mit `docs.json` ausgeführt wird

@@ -1,4 +1,4 @@
-"""Skill validation logic."""
+"""Logik zur Validierung von Skills."""
 
 import unicodedata
 from pathlib import Path
@@ -11,7 +11,7 @@ MAX_SKILL_NAME_LENGTH = 64
 MAX_DESCRIPTION_LENGTH = 1024
 MAX_COMPATIBILITY_LENGTH = 500
 
-# Allowed frontmatter fields per Agent Skills Spec
+# Erlaubte Frontmatter-Felder gemäß Agent-Skills-Spezifikation
 ALLOWED_FIELDS = {
     "name",
     "description",
@@ -23,10 +23,10 @@ ALLOWED_FIELDS = {
 
 
 def _validate_name(name: str, skill_dir: Path) -> list[str]:
-    """Validate skill name format and directory match.
+    """Skill-Namensformat und Übereinstimmung mit dem Verzeichnis validieren.
 
-    Skill names support i18n characters (Unicode letters) plus hyphens.
-    Names must be lowercase and cannot start/end with hyphens.
+    Skill-Namen unterstützen i18n-Zeichen (Unicode-Buchstaben) und Bindestriche.
+    Namen müssen kleingeschrieben sein und dürfen nicht mit Bindestrichen beginnen oder enden.
     """
     errors = []
 
@@ -68,7 +68,7 @@ def _validate_name(name: str, skill_dir: Path) -> list[str]:
 
 
 def _validate_description(description: str) -> list[str]:
-    """Validate description format."""
+    """Beschreibungsformat validieren."""
     errors = []
 
     if not description or not isinstance(description, str) or not description.strip():
@@ -85,7 +85,7 @@ def _validate_description(description: str) -> list[str]:
 
 
 def _validate_compatibility(compatibility: str) -> list[str]:
-    """Validate compatibility format."""
+    """Kompatibilitätsformat validieren."""
     errors = []
 
     if not isinstance(compatibility, str):
@@ -102,7 +102,7 @@ def _validate_compatibility(compatibility: str) -> list[str]:
 
 
 def _validate_metadata_fields(metadata: dict) -> list[str]:
-    """Validate that only allowed fields are present."""
+    """Validieren, dass nur erlaubte Felder vorhanden sind."""
     errors = []
 
     extra_fields = set(metadata.keys()) - ALLOWED_FIELDS
@@ -116,17 +116,17 @@ def _validate_metadata_fields(metadata: dict) -> list[str]:
 
 
 def validate_metadata(metadata: dict, skill_dir: Optional[Path] = None) -> list[str]:
-    """Validate parsed skill metadata.
+    """Gelesene Skill-Metadaten validieren.
 
-    This is the core validation function that works on already-parsed metadata,
-    avoiding duplicate file I/O when called from the parser.
+    Dies ist die zentrale Validierungsfunktion für bereits gelesene Metadaten;
+    dadurch wird doppelter Datei-I/O beim Aufruf aus dem Parser vermieden.
 
     Args:
-        metadata: Parsed YAML frontmatter dictionary
-        skill_dir: Optional path to skill directory (for name-directory match check)
+        metadata: Gelesenes YAML-Frontmatter als Wörterbuch
+        skill_dir: Optionaler Pfad zum Skill-Verzeichnis (für den Namensabgleich)
 
     Returns:
-        List of validation error messages. Empty list means valid.
+        Liste der Validierungsfehlermeldungen. Eine leere Liste bedeutet gültig.
     """
     errors = []
     errors.extend(_validate_metadata_fields(metadata))
@@ -148,13 +148,13 @@ def validate_metadata(metadata: dict, skill_dir: Optional[Path] = None) -> list[
 
 
 def validate(skill_dir: Path) -> list[str]:
-    """Validate a skill directory.
+    """Ein Skill-Verzeichnis validieren.
 
     Args:
-        skill_dir: Path to the skill directory
+        skill_dir: Pfad zum Skill-Verzeichnis
 
     Returns:
-        List of validation error messages. Empty list means valid.
+        Liste der Validierungsfehlermeldungen. Eine leere Liste bedeutet gültig.
     """
     skill_dir = Path(skill_dir)
 

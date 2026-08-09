@@ -1,4 +1,4 @@
-"""Tests for prompt module."""
+"""Tests für das Prompt-Modul."""
 
 from skills_ref.prompt import to_prompt
 
@@ -53,7 +53,7 @@ Body
 
 
 def test_special_characters_escaped(tmp_path):
-    """XML special characters in description are escaped."""
+    """XML-Sonderzeichen in der Beschreibung werden maskiert."""
     skill_dir = tmp_path / "special-skill"
     skill_dir.mkdir()
     (skill_dir / "SKILL.md").write_text("""---
