@@ -9,6 +9,8 @@ agents/    # alle Agents
 
 ## Einen Skill aus einem Prompt anlegen
 
+Verwende für den vollständigen Ablauf den [START_PROMPT.md](START_PROMPT.md). Dort musst du nur den Quellordner und die Skill-ID einsetzen.
+
 Du kannst selbst einen beliebig benannten Arbeitsordner unter `skills/` anlegen und dort deinen Prompt speichern:
 
 ```text

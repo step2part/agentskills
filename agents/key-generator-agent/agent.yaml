@@ -1,0 +1,27 @@
+id: key-generator-agent
+name: Lizenzgenerator-Agent
+type: agent
+version: 0.1.0
+status: active
+summary: Orchestriert die sichere Implementierung, Prüfung, Tests und Paketierung des internen TVLIZ-Lizenzgenerators.
+tags:
+  - licensing
+  - python
+  - security
+  - windows
+entrypoint: AGENT.md
+dependencies: []
+skills:
+  - key-generator
+tools:
+  - filesystem
+  - python
+  - pytest
+  - pyinstaller
+permissions:
+  - read-target-repository
+  - update-license-generator-files
+  - run-local-tests
+  - run-local-build
+created_at: 2026-08-09T12:07:34Z
+updated_at: 2026-08-09T12:07:34Z

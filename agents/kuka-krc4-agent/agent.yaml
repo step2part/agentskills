@@ -1,0 +1,29 @@
+id: kuka-krc4-agent
+name: KUKA-KRC4-Programmier-Agent
+type: agent
+version: 0.1.0
+status: active
+summary: Orchestriert sichere KRL-Analyse, Änderung, Review, Testplanung und Fehlersuche für KUKA KRC4/KSS 8.x.
+tags:
+  - kuka
+  - krc4
+  - krl
+  - robotics
+  - automation
+  - safety
+entrypoint: AGENT.md
+dependencies: []
+skills:
+  - kuka-krc4
+tools:
+  - filesystem
+  - git-readonly
+  - static-analysis
+  - local-tests
+permissions:
+  - read-target-repository
+  - update-authorized-krl-files
+  - update-authorized-documentation
+  - run-offline-checks
+created_at: 2026-08-09T12:18:00Z
+updated_at: 2026-08-09T12:18:00Z

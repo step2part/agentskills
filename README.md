@@ -2,7 +2,7 @@
 
 Dieses Repository ist eine dateibasierte, versionskontrollierte Wissens- und Automatisierungsbasis für wiederverwendbare Skills und Agents in Software-, Automatisierungs-, CNC-, Robotik-, ERP- und Unternehmensprojekten.
 
-Wenn du nur schnell starten möchtest, lies [`START_HERE.md`](START_HERE.md). Im Alltag sind vor allem [`skills/`](skills/) und [`agents/`](agents/) relevant. Einen neuen Skill kannst du als eigenen Prompt-Entwurfsordner unter `skills/` beginnen.
+Wenn du nur schnell starten möchtest, lies [`START_HERE.md`](START_HERE.md). Für neue Skills und Agents kannst du den zentralen [`START_PROMPT.md`](START_PROMPT.md) verwenden. Im Alltag sind vor allem [`skills/`](skills/) und [`agents/`](agents/) relevant.
 
 ## Skill und Agent
 

@@ -1,0 +1,17 @@
+id: key-generator
+name: Sicherer Lizenzgenerator
+type: skill
+version: 0.1.0
+status: active
+summary: Implementiert und prüft einen sicheren Windows-Lizenzgenerator für offline verifizierbare, Ed25519-signierte TVLIZ-Lizenzen.
+tags:
+  - python
+  - licensing
+  - ed25519
+  - pyside6
+  - windows
+  - security
+entrypoint: SKILL.md
+dependencies: []
+created_at: 2026-08-09T12:07:34Z
+updated_at: 2026-08-09T12:07:34Z
