@@ -4,3 +4,25 @@
 # IDEs
 .idea/
 .vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+
+# Lokale Laufzeitdaten
+.system/logs/
+.system/locks/
+.system/backups/
+.system/state/
+!.system/
+!.system/logs/
+!.system/locks/
+!.system/backups/
+!.system/state/
+!.system/**/.gitkeep
+build/
+dist/

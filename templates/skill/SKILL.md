@@ -3,27 +3,40 @@ name: replace-with-skill-name
 description: Beschreibe, was dieser Skill tut und wann er verwendet werden soll.
 ---
 
-# Skill title
+# Name des Skills
 
-## Aufgabe
+## Zweck
 
-Beschreibe hier kurz, welches Ergebnis der Skill liefert.
+Beschreibe den konkreten Nutzen dieses Skills.
 
-## Vorgehen
+## Einsatzbereich
 
-1. Analysiere die Eingaben und kläre fehlende Informationen mit sinnvollen Annahmen.
-2. Führe den wiederverwendbaren Workflow in nachvollziehbaren Schritten aus.
-3. Prüfe das Ergebnis und liefere es im erwarteten Format aus.
+## Nicht enthalten
 
-## Qualitätsregeln
+## Auslöser
 
-- Nenne hier fachliche Regeln, die immer gelten.
-- Vermeide projektspezifische Pfade; verwende relative Verweise innerhalb dieses Skill-Ordners.
+## Voraussetzungen
 
-## Ressourcen
+## Eingaben
 
-Lade zusätzliche Dateien nur bei Bedarf:
+## Ausgaben
 
-- `references/` für ausführliche Hintergrundinformationen oder Varianten
-- `scripts/` für deterministische, wiederverwendbare Automatisierung
-- `assets/` für Vorlagen und Dateien, die in Ergebnissen verwendet werden
+## Vorgehensweise
+
+1. Eingaben prüfen.
+2. Den fachlichen Ablauf ausführen.
+3. Ergebnis und Qualitätskriterien prüfen.
+
+## Entscheidungsregeln
+
+## Fehlerbehandlung
+
+## Qualitätskriterien
+
+## Sicherheits- und Einschränkungsregeln
+
+## Beispiele
+
+## Bekannte Grenzen
+
+## Abhängigkeiten

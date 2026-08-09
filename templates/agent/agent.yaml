@@ -1,0 +1,13 @@
+id: replace-with-agent-id
+name: Neuer Agent
+type: agent
+version: 0.1.0
+status: draft
+summary: Beschreibe Ziel und Nutzen dieses Agents.
+tags: []
+entrypoint: AGENT.md
+skills: []
+tools: []
+permissions: []
+created_at: 2026-01-01T00:00:00Z
+updated_at: 2026-01-01T00:00:00Z

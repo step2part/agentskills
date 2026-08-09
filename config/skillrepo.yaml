@@ -1,0 +1,34 @@
+repository:
+  skills_path: skills
+  agents_path: agents
+  system_path: .system
+
+processing:
+  supported_extensions:
+    - .md
+    - .txt
+  max_file_size_bytes: 1048576
+  auto_apply_max_risk: low
+  preserve_sources: true
+  create_backups: true
+  update_catalog: true
+  run_tests_after_update: true
+
+watcher:
+  enabled: false
+  debounce_seconds: 2
+  polling_fallback_seconds: 5
+
+provider:
+  mode: ide
+  command: null
+  timeout_seconds: 300
+
+rendering:
+  include_prompt_library: true
+  include_examples: true
+  include_processed_sources: false
+
+logging:
+  level: INFO
+  retain_days: 30

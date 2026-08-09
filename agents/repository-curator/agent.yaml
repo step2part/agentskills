@@ -1,0 +1,21 @@
+id: repository-curator
+name: Repository Curator
+type: agent
+version: 0.1.0
+status: active
+summary: Bearbeitet neue Erkenntnisse, erzeugt sichere Änderungsvorschläge und pflegt Versionen, Changelogs und Katalog.
+tags:
+  - repository
+  - knowledge-management
+  - automation
+entrypoint: AGENT.md
+dependencies: []
+skills:
+  - prompt-ingestion
+  - knowledge-consolidation
+tools: []
+permissions:
+  - read-target-folder
+  - update-target-documentation
+created_at: 2026-08-09T10:00:00Z
+updated_at: 2026-08-09T10:00:00Z

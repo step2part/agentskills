@@ -1,0 +1,11 @@
+id: replace-with-skill-name
+name: Neuer Skill
+type: skill
+version: 0.1.0
+status: draft
+summary: Beschreibe Ziel und Nutzen dieses Skills.
+tags: []
+entrypoint: SKILL.md
+dependencies: []
+created_at: 2026-01-01T00:00:00Z
+updated_at: 2026-01-01T00:00:00Z

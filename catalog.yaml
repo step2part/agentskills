@@ -1,0 +1,58 @@
+version: 1
+generated_at: '2026-08-09T11:31:19Z'
+entries:
+- id: repository-curator
+  name: Repository Curator
+  type: agent
+  version: 0.1.0
+  status: active
+  summary: Bearbeitet neue Erkenntnisse, erzeugt sichere Änderungsvorschläge und pflegt
+    Versionen, Changelogs und Katalog.
+  tags:
+  - repository
+  - knowledge-management
+  - automation
+  entrypoint: AGENT.md
+  dependencies: []
+  created_at: '2026-08-09 10:00:00+00:00'
+  updated_at: '2026-08-09 10:00:00+00:00'
+  skills:
+  - prompt-ingestion
+  - knowledge-consolidation
+  tools: []
+  permissions:
+  - read-target-folder
+  - update-target-documentation
+  path: agents/repository-curator
+- id: knowledge-consolidation
+  name: Wissenskonsolidierung
+  type: skill
+  version: 0.1.0
+  status: active
+  summary: Trennt wiederverwendbare Erkenntnisse von Projektdetails, erkennt Duplikate
+    und Konflikte und strukturiert Änderungsvorschläge.
+  tags:
+  - repository
+  - knowledge-management
+  - analysis
+  entrypoint: SKILL.md
+  dependencies:
+  - prompt-ingestion
+  created_at: '2026-08-09 10:00:00+00:00'
+  updated_at: '2026-08-09 10:00:00+00:00'
+  path: skills/knowledge-consolidation
+- id: prompt-ingestion
+  name: Prompt-Eingangsverarbeitung
+  type: skill
+  version: 0.1.0
+  status: active
+  summary: Erkennt, normalisiert und sicherheitsprüft neue Erkenntnisse aus Inbox-Ordnern.
+  tags:
+  - repository
+  - ingestion
+  - security
+  entrypoint: SKILL.md
+  dependencies: []
+  created_at: '2026-08-09 10:00:00+00:00'
+  updated_at: '2026-08-09 10:00:00+00:00'
+  path: skills/prompt-ingestion

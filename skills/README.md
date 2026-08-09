@@ -1,11 +1,12 @@
-# Persönliche Skill-Sammlung
+# Skill-Sammlung
 
-Dieser Ordner enthält portable Skills. Jeder Unterordner unter einer Kategorie ist ein eigenständiger Skill und kann vollständig in ein anderes Repository kopiert werden.
+Dieser Ordner enthält portable Skills. Die zentrale Engine erkennt verwaltete Skills direkt unter `skills/<skill-id>/`, sofern dort `skill.yaml` liegt. Die bereits vorhandenen Kategorieordner bleiben als kompatible Ablage für ältere oder noch nicht migrierte Skills erhalten.
 
 ## Struktur
 
 ```text
 skills/
+├── <skill-id>/        # Verwalteter Skill mit skill.yaml und SKILL.md
 ├── development/     # Programmierung, Code-Reviews, Tests
 ├── documents/       # Dokumente, PDFs, Präsentationen
 ├── data/            # Tabellen, Datenanalyse, Datenbanken
@@ -28,6 +29,8 @@ skills/<kategorie>/<skill-name>/
 ```
 
 Nur `SKILL.md` ist erforderlich. Die Skill-Datei sollte schlank bleiben; ausführliche Details gehören nach `references/`, wiederverwendbare Logik nach `scripts/` und kopierbare Dateien nach `assets/`.
+
+Für die zentrale Skillrepo-Engine ist zusätzlich `skill.yaml` das validierbare Manifest. Ein vollständiger, portabler Skill kann direkt als kompletter Ordner kopiert werden.
 
 ## Einen Skill erstellen
 

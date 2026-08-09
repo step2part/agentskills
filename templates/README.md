@@ -1,5 +1,5 @@
 # Skill-Vorlagen
 
-`skill/` ist eine neutrale Ausgangsbasis für neue Skills. Kopiere den Ordner, benenne ihn nach dem Skill und verschiebe ihn anschließend nach `skills/<kategorie>/`.
+`skill/` und `agent/` sind neutrale Ausgangsbasen. Kopiere die gewünschte Vorlage über die CLI oder manuell und verschiebe sie anschließend nach `skills/<skill-id>/` beziehungsweise `agents/<agent-id>/`.
 
-Die Vorlage enthält nur die portable Skill-Struktur. Optionale Verzeichnisse werden erst benötigt, wenn der Skill tatsächlich Skripte, Referenzen oder Assets verwendet.
+Die Vorlagen enthalten Manifest, Einstiegspunkt, Changelog und die vorgesehenen Unterordner. Optionale Verzeichnisse können leer bleiben, bis sie tatsächlich benötigt werden.
