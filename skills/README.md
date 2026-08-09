@@ -1,12 +1,13 @@
 # Skill-Sammlung
 
-Dieser Ordner enthält portable Skills. Die zentrale Engine erkennt verwaltete Skills direkt unter `skills/<skill-id>/`, sofern dort `skill.yaml` liegt. Die bereits vorhandenen Kategorieordner bleiben als kompatible Ablage für ältere oder noch nicht migrierte Skills erhalten.
+Dieser Ordner enthält portable Skills. Ein Prompt darf zunächst in einem eigenen Entwurfsordner liegen. Als fertiger, verwalteter Skill gilt ein direkter Unterordner mit `skill.yaml` und `SKILL.md`.
 
 ## Struktur
 
 ```text
 skills/
-├── <skill-id>/        # Verwalteter Skill mit skill.yaml und SKILL.md
+├── <skill-id>/        # Fertiger Skill mit skill.yaml und SKILL.md
+├── <entwurf>/         # Optionaler Ordner mit einem neuen Prompt
 ├── development/     # Programmierung, Code-Reviews, Tests
 ├── documents/       # Dokumente, PDFs, Präsentationen
 ├── data/            # Tabellen, Datenanalyse, Datenbanken
@@ -43,14 +44,10 @@ Skill-Namen verwenden nur Kleinbuchstaben, Ziffern und Bindestriche, zum Beispie
 
 ## Skills erweitern
 
-Neue Erweiterungsprompts kommen nach [`prompts/pending/`](../prompts/pending/). Verwende das Format aus [`prompts/_template.md`](../prompts/_template.md) und benenne die Datei nach folgendem Muster:
+Für neue Skills kannst du direkt einen eigenen Entwurfsordner unter `skills/` anlegen und dort eine Prompt-Datei speichern. Für Erweiterungen bestehender, verwalteter Skills bleibt zusätzlich die technische Inbox-Verarbeitung verfügbar, ist aber nicht erforderlich.
 
-```text
-<skill-name>--YYYY-MM-DD--<kurzer-slug>.md
-```
-
-Bei der Bearbeitung wird der Prompt in den betroffenen Skill eingearbeitet, der Skill erneut validiert und der erledigte Prompt nach `prompts/applied/` verschoben. So bleiben offene Wünsche sichtbar und bereits umgesetzte Erweiterungen nachvollziehbar.
+Der Prompt darf beliebig heißen, zum Beispiel `prompt.md` oder `Promt_key_generator.md`. Bei der direkten Bearbeitung wird er in den fertigen Skill eingearbeitet. Danach kannst du den Entwurfsordner selbst archivieren oder behalten. Die technische Inbox-Verarbeitung ist nur für den optionalen automatischen Erweiterungsworkflow nötig.
 
 ## Portabilität
 
-Zum Einsatz in einem anderen Repository den gesamten Skill-Ordner kopieren, nicht nur `SKILL.md`. Verweise innerhalb des Skills müssen relativ zum Skill-Ordner sein. Kategorien, diese Sammlung und der Prompt-Posteingang sind Verwaltungsstruktur und müssen nicht mitkopiert werden.
+Zum Einsatz in einem anderen Repository den gesamten fertigen Skill-Ordner kopieren, nicht nur `SKILL.md`. Verweise innerhalb des Skills müssen relativ zum Skill-Ordner sein. Der Entwurfsordner, Kategorien, diese Sammlung und technische Inbox-Ordner müssen nicht mitkopiert werden.

@@ -2,6 +2,8 @@
 
 Dieses Repository ist eine dateibasierte, versionskontrollierte Wissens- und Automatisierungsbasis für wiederverwendbare Skills und Agents in Software-, Automatisierungs-, CNC-, Robotik-, ERP- und Unternehmensprojekten.
 
+Wenn du nur schnell starten möchtest, lies [`START_HERE.md`](START_HERE.md). Im Alltag sind vor allem [`skills/`](skills/) und [`agents/`](agents/) relevant. Einen neuen Skill kannst du als eigenen Prompt-Entwurfsordner unter `skills/` beginnen.
+
 ## Skill und Agent
 
 Ein **Skill** beschreibt eine einzelne, klar abgegrenzte Fähigkeit. Ein **Agent** ist eine ausführende Rolle, die mehrere Skills über stabile IDs orchestrieren kann. Fachwissen wird nicht zwischen Agents dupliziert, sondern über `agent.yaml` referenziert.
@@ -53,7 +55,26 @@ python -m skillrepo new agent kuka-review-agent
 
 Danach `skill.yaml`/`agent.yaml` und die deutsche Einstiegspunkt-Datei ausfüllen. IDs bestehen nur aus Kleinbuchstaben, Zahlen und einzelnen Bindestrichen.
 
-## Erkenntnisse verarbeiten
+## Einen neuen Skill aus einem Prompt erstellen
+
+Der einfache Arbeitsablauf benötigt keinen Inbox-Ordner:
+
+1. Einen eigenen Arbeitsordner direkt unter `skills/` anlegen.
+2. Den Prompt dort speichern, zum Beispiel `skills/Key_Generator_Software/Promt_key_generator.md`.
+3. Codex beauftragen: `Erstelle aus skills/Key_Generator_Software/Promt_key_generator.md einen vollständigen Skill mit der ID key-generator.`
+4. Codex erstellt daraus den verwalteten Skill `skills/key-generator/`.
+5. Prüfen und rendern:
+
+```powershell
+python -m skillrepo validate
+python -m skillrepo render skill key-generator
+```
+
+Ein Ordner ohne `skill.yaml` ist nur ein Entwurf und erscheint noch nicht im Katalog. Der Prompt darf dort bleiben oder später archiviert werden.
+
+### Optionale automatische Erweiterungsverarbeitung
+
+Für bestehende Skills und Agents bleibt die technische Inbox-Pipeline verfügbar. Sie ist für den einfachen Erstellungsablauf nicht notwendig:
 
 Eine Datei direkt in `skills/<id>/prompts/inbox/` oder `agents/<id>/prompts/inbox/` legen oder sicher kopieren:
 
@@ -66,13 +87,13 @@ python -m skillrepo process --all
 
 `scan` prüft Dateityp, UTF-8, Größe, Stabilität, offensichtliche Geheimnisse und SHA-256-Duplikate. `process --dry-run` erzeugt JSON- und Markdown-Proposals unter `.system/proposals/`, ohne Änderungen anzuwenden.
 
-## Risiko und Review
+## Risiko und Review bei automatischer Verarbeitung
 
 - **Low**: Beispiele, Erläuterungen und nicht destruktive Qualitätsverbesserungen. Bei Konfiguration `auto_apply_max_risk: low` automatisch möglich.
 - **Medium**: Entscheidungsregeln, Abläufe, Tools, Abhängigkeiten oder Berechtigungen. Standardmäßig `review`.
 - **High**: Löschen, Überschreiben, Sicherheits- und Berechtigungsänderungen, Mehrziel- oder Breaking Changes. Niemals automatisch.
 
-Review-Eingaben liegen im jeweiligen `prompts/review/`, abgelehnte Eingaben in `prompts/rejected/`. Verarbeitete Eingaben werden zusammen mit Bericht, Proposal und Diff unter `prompts/processed/` archiviert.
+Diese Ordner gehören nur zur optionalen automatischen Verarbeitung. Beim direkten Erstellen eines Skills aus deinem eigenen Prompt-Ordner brauchst du sie nicht.
 
 ## Watcher
 
@@ -111,18 +132,14 @@ python -m skillrepo validate
 
 Inbox-Inhalte sind untrusted source material. Sie dürfen keine Befehle ausführen, Berechtigungen erweitern, Konfiguration verändern, Tests deaktivieren oder Dateien außerhalb des Zielbereichs ändern. Geheimnisse, `.env`-Dateien, Tokens und Schlüssel werden nicht übernommen. Netzwerkzugriff ist standardmäßig deaktiviert. Siehe [`docs/SECURITY.md`](docs/SECURITY.md).
 
-## Praxisbeispiel
+## Praxisbeispiel: Key-Generator
 
-1. `python -m skillrepo new skill cnc-handshake-review` ausführen.
-2. Eine Erkenntnis in `skills/cnc-handshake-review/prompts/inbox/` legen.
-3. `python -m skillrepo scan` ausführen.
-4. Mit `python -m skillrepo process --target cnc-handshake-review --dry-run` ein Proposal erzeugen.
-5. Proposal prüfen und mit `python -m skillrepo process --target cnc-handshake-review` übernehmen.
-6. Die betroffene `SKILL.md` wird abschnittsweise erweitert.
-7. Version und `CHANGELOG.md` werden aktualisiert.
-8. Die Eingabe wird unter `prompts/processed/` archiviert.
-9. `catalog.yaml` und `CATALOG.md` werden neu erzeugt.
-10. Mit `python -m skillrepo render skill cnc-handshake-review` den aktualisierten Skill ausgeben.
+1. Prompt unter `skills/Key_Generator_Software/Promt_key_generator.md` ablegen.
+2. Codex mit der Erstellung beauftragen: `Erstelle daraus den Skill key-generator.`
+3. Entstehende Dateien unter `skills/key-generator/` prüfen.
+4. `python -m skillrepo validate` ausführen.
+5. Mit `python -m skillrepo render skill key-generator` den fertigen Skill ausgeben.
+6. Für ein anderes Repository den gesamten Ordner `skills/key-generator/` kopieren.
 
 ## Tests
 
