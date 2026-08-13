@@ -1,0 +1,18 @@
+id: roboman-machinery-compliance
+name: RoboMan Maschinen-Compliance
+type: skill
+version: 0.1.0
+status: draft
+summary: Prüft RoboMan-Änderungen und Nachweise findings-first, fail-closed und rückverfolgbar auf Maschinen-, Safety- und Compliance-Auswirkungen.
+tags:
+  - roboman
+  - machinery-compliance
+  - functional-safety
+  - ce
+  - risk-assessment
+  - validation
+entrypoint: SKILL.md
+dependencies:
+  - kuka-krc4
+created_at: 2026-08-13T00:00:00Z
+updated_at: 2026-08-13T00:00:00Z
