@@ -1,4 +1,0 @@
-interface:
-  display_name: "RoboMan Machinery Compliance"
-  short_description: "Fail-closed RoboMan machinery/safety review"
-  default_prompt: "Use $roboman-machinery-compliance to review this RoboMan change and report findings with evidence limits."

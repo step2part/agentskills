@@ -1,5 +1,13 @@
 # Hier starten
 
+## Global aus GitHub installieren
+
+```powershell
+.\scripts\install-global.ps1
+```
+
+Danach ist `$maschinenrichtlinie` aus jedem Repository verfügbar; der zugehörige Custom Agent heißt `maschinenrichtlinie`. Details: [`docs/GLOBAL_INSTALLATION.md`](docs/GLOBAL_INSTALLATION.md).
+
 Für die tägliche Arbeit brauchst du im Wesentlichen nur diese beiden Ordner:
 
 ```text

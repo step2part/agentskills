@@ -4,6 +4,14 @@ Dieses Repository ist eine dateibasierte, versionskontrollierte Wissens- und Aut
 
 Wenn du nur schnell starten möchtest, lies [`START_HERE.md`](START_HERE.md). Für neue Skills und Agents kannst du den zentralen [`START_PROMPT.md`](START_PROMPT.md) verwenden. Im Alltag sind vor allem [`skills/`](skills/) und [`agents/`](agents/) relevant.
 
+## Global aus jedem Repository verwenden
+
+Das GitHub-Repository kann einmalig global mit `scripts\install-global.ps1` eingebunden werden. Updates erfolgen sicher über `scripts\update-global.ps1`; einzelne Ziel-Repositories benötigen keine Kopien. Siehe [`docs/GLOBAL_INSTALLATION.md`](docs/GLOBAL_INSTALLATION.md).
+
+Der Skill ist zusätzlich als Codex-Plugin unter `plugins/maschinenrichtlinie/` paketiert. Custom Agents werden über die globalen Installationsskripte bereitgestellt.
+
+Der Maschinenrichtlinien-Skill wird mit `$maschinenrichtlinie` aufgerufen. Der zugehörige read-only Custom Agent heißt `maschinenrichtlinie`.
+
 ## Skill und Agent
 
 Ein **Skill** beschreibt eine einzelne, klar abgegrenzte Fähigkeit. Ein **Agent** ist eine ausführende Rolle, die mehrere Skills über stabile IDs orchestrieren kann. Fachwissen wird nicht zwischen Agents dupliziert, sondern über `agent.yaml` referenziert.

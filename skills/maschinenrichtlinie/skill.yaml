@@ -1,12 +1,12 @@
-id: roboman-machinery-compliance
-name: RoboMan Maschinen-Compliance
+id: maschinenrichtlinie
+name: Maschinenrichtlinie
 type: skill
-version: 0.1.0
+version: 0.2.0
 status: draft
 summary: Prüft RoboMan-Änderungen und Nachweise findings-first, fail-closed und rückverfolgbar auf Maschinen-, Safety- und Compliance-Auswirkungen.
 tags:
   - roboman
-  - machinery-compliance
+  - maschinenrichtlinie
   - functional-safety
   - ce
   - risk-assessment

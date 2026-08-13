@@ -1,0 +1,4 @@
+interface:
+  display_name: "Maschinenrichtlinie"
+  short_description: "Fail-closed Maschinen- und Safety-Review"
+  default_prompt: "Use $maschinenrichtlinie to review this RoboMan change and report findings with evidence limits."

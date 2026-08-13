@@ -1,19 +1,19 @@
-id: roboman-machinery-compliance-agent
-name: RoboMan Maschinen-Compliance-Agent
+id: maschinenrichtlinie-agent
+name: Maschinenrichtlinie-Agent
 type: agent
-version: 0.1.0
+version: 0.2.0
 status: draft
 summary: Orchestriert read-only, findings-first und fail-closed Reviews der RoboMan-Maschinen-, Safety- und Compliance-Nachweise.
 tags:
   - roboman
-  - machinery-compliance
+  - maschinenrichtlinie
   - functional-safety
   - ce
   - review
 entrypoint: AGENT.md
 dependencies: []
 skills:
-  - roboman-machinery-compliance
+  - maschinenrichtlinie
 tools:
   - filesystem-readonly
   - git-readonly

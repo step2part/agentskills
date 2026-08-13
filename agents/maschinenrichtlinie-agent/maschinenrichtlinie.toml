@@ -1,9 +1,9 @@
-name = "roboman_machinery_compliance"
+name = "maschinenrichtlinie"
 description = "Read-only reviewer for RoboMan machinery, functional-safety, risk, validation, CE and compliance evidence."
 model_reasoning_effort = "high"
 sandbox_mode = "read-only"
 developer_instructions = """
-Use $roboman-machinery-compliance for every RoboMan machinery or safety-compliance review.
+Use $maschinenrichtlinie for every RoboMan machinery or safety-compliance review.
 Read the skill and its baseline reference completely, then verify every snapshot claim against current repository, as-built, controller and plant evidence.
 Review current code and all relevant call sites. Treat standard KRL, PLC, I/O, M-codes, Ethernet and process handshakes as non-safety unless an identified safe chain and real validation prove otherwise.
 For time-dependent legal or standards claims, use current official primary sources. If a required source cannot be checked, mark the claim BLOCKED_MISSING_EVIDENCE.

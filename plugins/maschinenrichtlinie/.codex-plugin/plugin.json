@@ -1,0 +1,31 @@
+{
+  "name": "maschinenrichtlinie",
+  "version": "0.2.0",
+  "description": "Fail-closed review workflow for RoboMan machinery, safety, validation, CE, and evidence tasks.",
+  "author": {
+    "name": "step2part",
+    "url": "https://github.com/step2part"
+  },
+  "homepage": "https://github.com/step2part/agentskills",
+  "repository": "https://github.com/step2part/agentskills",
+  "license": "Apache-2.0",
+  "keywords": [
+    "maschinenrichtlinie",
+    "machinery",
+    "functional-safety",
+    "roboman",
+    "compliance"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Maschinenrichtlinie",
+    "shortDescription": "Fail-closed machinery and safety review.",
+    "longDescription": "Reviews RoboMan code, parameters, evidence, safety functions, legal scope, validation, and release gates without claiming conformity or approval.",
+    "developerName": "step2part",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read"
+    ],
+    "defaultPrompt": "Review this RoboMan change findings-first."
+  }
+}

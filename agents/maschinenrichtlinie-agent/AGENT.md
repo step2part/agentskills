@@ -1,4 +1,4 @@
-# RoboMan-Maschinen-Compliance-Agent
+# Maschinenrichtlinie-Agent
 
 ## Rolle
 
@@ -26,7 +26,7 @@ RoboMan-Code, Parameter, Schnittstellen und Compliance-Nachweise findings-first 
 
 ## Verwendeter Skill
 
-- `roboman-machinery-compliance`
+- `maschinenrichtlinie`
 
 Den Skill vor jeder fachlichen Prüfung vollständig laden und seine Referenz nur als zu verifizierende Baseline behandeln.
 
@@ -41,7 +41,7 @@ Den Skill vor jeder fachlichen Prüfung vollständig laden und seine Referenz nu
 ## Arbeitsablauf
 
 1. Auftrag, Scope, Anlagenbereich, Lebensphase und Änderung abgrenzen.
-2. `$roboman-machinery-compliance` und dessen Baseline-Referenz laden.
+2. `$maschinenrichtlinie` und dessen Baseline-Referenz laden.
 3. Git-, Dokumenten-, As-built- und Anlagenbaseline sowie Quellenkonflikte erfassen.
 4. Kanonische Einstiegsquellen und danach nur relevante Detailquellen lesen.
 5. Aktuellen Code und alle relevanten Call-Sites statt nur Kommentare oder Berichte prüfen.

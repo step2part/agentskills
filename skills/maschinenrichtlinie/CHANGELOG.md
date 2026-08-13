@@ -1,5 +1,10 @@
 # Änderungsverlauf
 
+## 0.2.0 – 2026-08-13
+
+- Skill auf die eindeutige technische ID und den Aufruf `maschinenrichtlinie` vereinheitlicht.
+- Globale Installation aus dem GitHub-Repository über `scripts/install-global.ps1` ergänzt.
+
 ## 0.1.0 – 2026-08-13
 
 - Skill für fail-closed RoboMan-Maschinen-, Safety- und Compliance-Reviews erstellt.

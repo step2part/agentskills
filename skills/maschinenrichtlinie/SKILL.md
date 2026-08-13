@@ -1,9 +1,9 @@
 ---
-name: roboman-machinery-compliance
+name: maschinenrichtlinie
 description: Prüft im Repository RoboMan-KRL Änderungen und Nachweise zu KRL, SPS, NC, I/O, Safety, Netzwerk, Parametern, Betriebsarten, Maschinen- und CE-Recht, Risikobeurteilung, Functional Safety, Verifikation, Validierung, Evidenz und Compliance fail-closed. Verwenden, wenn RoboMan-Code, -Dokumente oder -Anlagenänderungen auf Gefährdungen, Traceability, reale Nachweise und Release-Gates zu reviewen sind; nicht für allgemeine Softwareaufgaben außerhalb von RoboMan-KRL verwenden.
 ---
 
-# RoboMan-Maschinen-Compliance
+# Maschinenrichtlinie
 
 ## Zweck
 

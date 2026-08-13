@@ -1,5 +1,10 @@
 # Änderungsverlauf
 
+## 0.2.0 – 2026-08-13
+
+- Custom-Agent-Name auf `maschinenrichtlinie` und verwaltete ID auf `maschinenrichtlinie-agent` umbenannt.
+- Globale Installation aus dem GitHub-Repository ergänzt.
+
 ## 0.1.0 – 2026-08-13
 
 - Read-only Agent für findings-first RoboMan-Compliance-Reviews erstellt.
