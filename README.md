@@ -8,6 +8,8 @@ Wenn du nur schnell starten möchtest, lies [`START_HERE.md`](START_HERE.md). F�
 
 Das GitHub-Repository kann einmalig global mit `scripts\install-global.ps1` eingebunden werden. Updates erfolgen sicher über `scripts\update-global.ps1`; einzelne Ziel-Repositories benötigen keine Kopien. Siehe [`docs/GLOBAL_INSTALLATION.md`](docs/GLOBAL_INSTALLATION.md).
 
+Eigene lokale Skills aus `%USERPROFILE%\.codex\skills` können mit [`scripts/migrate-local-skills.ps1`](scripts/migrate-local-skills.ps1) sicher in dieses Repository übernommen werden. Das Skript erstellt anschließend in `.codex\skills` und `.agents\skills` Junctions auf denselben zentralen Bestand. Anleitung: [`docs/LOCAL_SKILL_MIGRATION.md`](docs/LOCAL_SKILL_MIGRATION.md).
+
 Der Skill ist zusätzlich als Codex-Plugin unter `plugins/maschinenrichtlinie/` paketiert. Custom Agents werden über die globalen Installationsskripte bereitgestellt.
 
 Der Maschinenrichtlinien-Skill wird mit `$maschinenrichtlinie` aufgerufen. Der zugehörige read-only Custom Agent heißt `maschinenrichtlinie`.
