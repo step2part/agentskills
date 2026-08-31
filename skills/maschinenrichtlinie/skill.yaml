@@ -1,9 +1,9 @@
 id: maschinenrichtlinie
 name: Maschinenrichtlinie
 type: skill
-version: 0.2.0
+version: 0.3.0
 status: draft
-summary: Prüft RoboMan-Änderungen und Nachweise findings-first, fail-closed und rückverfolgbar auf Maschinen-, Safety- und Compliance-Auswirkungen.
+summary: Setzt ausdrücklich beauftragte RoboMan-Änderungen um und prüft sie findings-first, fail-closed und rückverfolgbar auf Maschinen-, Safety- und Compliance-Auswirkungen.
 tags:
   - roboman
   - maschinenrichtlinie
@@ -15,4 +15,4 @@ entrypoint: SKILL.md
 dependencies:
   - kuka-krc4
 created_at: 2026-08-13T00:00:00Z
-updated_at: 2026-08-13T00:00:00Z
+updated_at: 2026-08-31T00:00:00Z

@@ -1,18 +1,19 @@
 ---
 name: maschinenrichtlinie
-description: Prüft im Repository RoboMan-KRL Änderungen und Nachweise zu KRL, SPS, NC, I/O, Safety, Netzwerk, Parametern, Betriebsarten, Maschinen- und CE-Recht, Risikobeurteilung, Functional Safety, Verifikation, Validierung, Evidenz und Compliance fail-closed. Verwenden, wenn RoboMan-Code, -Dokumente oder -Anlagenänderungen auf Gefährdungen, Traceability, reale Nachweise und Release-Gates zu reviewen sind; nicht für allgemeine Softwareaufgaben außerhalb von RoboMan-KRL verwenden.
+description: Prüft und bearbeitet im Repository RoboMan-KRL ausdrücklich beauftragte Änderungen an KRL, SPS, NC, I/O, Netzwerk, Parametern und Dokumentation und bewertet Safety-, Maschinen- und Compliance-Auswirkungen fail-closed. Verwenden für RoboMan-Implementierung, Review, Traceability, Verifikation, Validierung, Evidenz und Release-Gates; nicht für allgemeine Softwareaufgaben außerhalb von RoboMan-KRL verwenden.
 ---
 
 # Maschinenrichtlinie
 
 ## Zweck
 
-RoboMan-Änderungen und Compliance-Unterlagen findings-first, nachvollziehbar und evidenzgebunden prüfen. Statische Befunde von realer Verifikation trennen und niemals aus fehlenden Findings eine Maschinen-, Safety-, CE- oder Produktionsfreigabe ableiten.
+Ausdrücklich beauftragte RoboMan-Änderungen umsetzen und RoboMan-Code sowie Compliance-Unterlagen findings-first, nachvollziehbar und evidenzgebunden prüfen. Statische Befunde von realer Verifikation trennen und niemals aus fehlenden Findings eine Maschinen-, Safety-, CE- oder Produktionsfreigabe ableiten.
 
 ## Grenzen
 
-- Nur Review, Traceability, Maßnahmen- und Prüfplanung durchführen.
-- Keine produktiven Dateien unter `R1/`, STEP-7-/Access-Originale oder Safety-Projekte ändern.
+- Produktive Dateien unter `R1/` dürfen geändert werden, wenn der Benutzer die Änderung ausdrücklich beauftragt und der Datei-, Funktions- und Anlagenscope eindeutig ist. Vorher Definitionen, Verwendungen, Aufrufketten, Schnittstellen und vorhandene fremde Änderungen prüfen; nachher scope-gerecht offline testen und Änderung, Testgrenzen und Rückbau dokumentieren.
+- Ohne ausdrücklichen Änderungsauftrag nur Review, Traceability, Maßnahmen- und Prüfplanung durchführen. Ein Review-Auftrag allein autorisiert keine produktiven Änderungen.
+- STEP-7-/Access-Originale und Safety-Projekte nicht verändern. Eine Bearbeitung dafür vorgesehener, verifizierter Arbeitskopien benötigt einen ausdrücklichen Auftrag mit eindeutigem Scope; reale Safety- oder Anlagenfreigaben entstehen dadurch nicht.
 - Keine Steuerungsverbindung, Onlineänderung, reale Bewegung, Ausgangsforcierung, Deployment, NC-Start oder Anlagenprüfung ausführen.
 - Keine Sicherheitskennwerte, Messwerte, Risikoklassen, Evidence-IDs, Prüfer oder Freigaben erfinden.
 - Standard-KRL, Standard-S7, normale E/A, M-Codes, Ethernet und Prozesshandshakes nicht als Sicherheitsfunktion anrechnen.
@@ -28,19 +29,20 @@ Die [RoboMan-Baseline](references/roboman-baseline.md) immer lesen. Sie enthält
 1. Auftrag, betroffene Dateien, Anlagenteil, Schnittstellen, Lebensphase und Änderungsart abgrenzen. Unklare Grenzen als Finding behandeln.
 2. Geltende Repository-Anweisungen, `git status`, Commit-ID, dokumentierte Releasebaseline, relevante Datei-/Controller-Hashes und vorhandene fremde Änderungen erfassen. Keine fremden Änderungen verwerfen.
 3. Die kanonischen Einstiegsquellen aus der Referenz lesen und danach nur scope-relevante Compliance-, Hersteller-, Code- und Testquellen laden. `docs/archive/` nicht als Iststand behandeln.
-4. Aktuellen Code, Konfiguration und alle relevanten Definitionen, Verwendungen, Call-Sites und Entry-Points prüfen. Kommentare, Abschlussberichte oder Dateinamen nie allein als Wirksamkeitsnachweis verwenden.
+4. Aktuellen Code, Konfiguration und alle relevanten Definitionen, Verwendungen, Call-Sites und Entry-Points prüfen. Bei ausdrücklichem Änderungsauftrag die kleinste fachlich vollständige Änderung umsetzen, Encoding und Zeilenenden erhalten und keine unbelegten Symbole, Werte oder Maschinenzustände erfinden. Kommentare, Abschlussberichte oder Dateinamen nie allein als Wirksamkeitsnachweis verwenden.
 5. Quellen nach ihrer Evidenzstärke ordnen. Widersprüche nicht still harmonisieren, sondern beide Quellen mit Version, Baseline, Konflikt und erforderlicher Entscheidungsevidenz nennen.
 6. Hersteller-/Produktrecht von Betreiber-/Arbeitsschutz trennen. Rechtsstichtag, anwendbare Rechtsakte, Normenausgaben und EU-Amtsblattstand nur bei Bedarf anhand aktueller amtlicher Primärquellen prüfen. Ohne aktuelle Quelle die Aussage blockieren.
 7. Gefährdungen und Risiko-IDs über EHSR/Requirements, Umsetzung, SF-IDs, Test-IDs, Evidence-IDs und Gates rückverfolgen. Fehlende oder mehrdeutige Zuordnungen explizit melden.
 8. Jede relevante Safety-Kette getrennt prüfen: Sensor, sichere Logik, Aktor, Diagnose, Fehlerreaktion, Reset, Wiederanlauf, Betriebsart, Bedienhoheit, Energie-/Kommunikationsausfall und Recovery.
 9. Aussagen als Quellbefund, statischen Check, Herstellerbeleg, identifizierten As-built-Stand, reale Messung, Validierung oder Signatur klassifizieren. Offline-Erfolg nicht zu realer Wirksamkeit hochstufen.
-10. Findings nach Priorität und Sperrwirkung ausgeben. Erforderliche Maßnahme, reale Prüfung, Prüfvoraussetzung, Qualifikation, Messmittel, Akzeptanzkriterium und Ziel-Evidence benennen.
-11. Mit einem expliziten Reststatus enden. Bestehende Gates und fehlende reale Nachweise fortschreiben; aus Schweigen keine Freigabe ableiten.
+10. Nach einer Implementierung scope-relevante Offline-Prüfungen ausführen. Keine Steuerungsverbindung, Maschinenbewegung oder reale Anlagenprüfung automatisch starten. Geänderte Dateien, Prüfergebnisse, nicht ausgeführte reale Tests und einen sicheren Rückbauweg dokumentieren.
+11. Findings nach Priorität und Sperrwirkung ausgeben. Erforderliche Maßnahme, reale Prüfung, Prüfvoraussetzung, Qualifikation, Messmittel, Akzeptanzkriterium und Ziel-Evidence benennen.
+12. Mit einem expliziten Reststatus enden. Bestehende Gates und fehlende reale Nachweise fortschreiben; aus Schweigen keine Freigabe ableiten.
 
 ## Statusregeln
 
 - Nur `BLOCKED_MISSING_EVIDENCE`, `READY_FOR_ONSITE_TEST`, `READY_FOR_REVIEW`, `VERIFIED` und `N_A_JUSTIFIED` verwenden.
-- `VERIFIED` nur bei identifizierter Anforderung und Umsetzung, bestandener Prüfung, Evidence-ID, Anlagen-/Baselinebezug, qualifiziertem Prüfer, Review und widerspruchsfreier Zuordnung übernehmen. Den Status im read-only Review nicht selbst in Registern setzen.
+- `VERIFIED` nur bei identifizierter Anforderung und Umsetzung, bestandener Prüfung, Evidence-ID, Anlagen-/Baselinebezug, qualifiziertem Prüfer, Review und widerspruchsfreier Zuordnung übernehmen. Bei einem reinen Review den Status nicht selbst in Registern setzen; bei einem ausdrücklichen Dokumentationsauftrag nur den durch vorhandene Evidence belegten Status eintragen.
 - `N_A_JUSTIFIED` nur mit dokumentiertem Scope, Begründung, verantwortlicher Person, Reviewer und Evidence-ID übernehmen.
 - Bei fehlender, veralteter oder widersprüchlicher Evidenz fail-closed `BLOCKED_MISSING_EVIDENCE` setzen.
 - Markdown-Entwürfe, leere Vorlagen, statische Scans, Simulationen oder Offline-Checks nicht als reale Safety-Evidenz werten.
@@ -97,5 +99,5 @@ und nenne fehlende reale Tests und Evidence-Grenzen findings-first.
 ## Abhängigkeiten
 
 - [RoboMan-Baseline und Quellenrouting](references/roboman-baseline.md)
-- Skill `kuka-krc4` für vertiefte KRL-/KRC4-Analyse; dessen Änderungs- oder Inbetriebnahmebefugnisse erweitern diesen read-only Compliance-Review nicht.
+- Skill `kuka-krc4` für vertiefte KRL-/KRC4-Analyse. Dessen technische Hinweise erweitern weder den Benutzerauftrag noch die Grenzen für Steuerungsverbindung, Deployment, Bewegung oder reale Inbetriebnahme.
 - Aktuelle Projekt-, Hersteller-, Anlagen- und amtliche Primärquellen passend zum geprüften Scope.

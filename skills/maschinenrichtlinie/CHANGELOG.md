@@ -1,5 +1,13 @@
 # Änderungsverlauf
 
+## 0.3.0 – 2026-08-31
+
+- Read-only-Sperre für produktive Dateien unter `R1/` entfernt.
+- Ausdrücklich beauftragte, eindeutig abgegrenzte RoboMan-Implementierungen mit
+  Aufrufkettenprüfung, Offline-Tests und dokumentiertem Rückbau zugelassen.
+- Grenzen für Steuerungsverbindung, Bewegung, Deployment, Safety-Originale und
+  unbelegte Freigaben unverändert beibehalten.
+
 ## 0.2.0 – 2026-08-13
 
 - Skill auf die eindeutige technische ID und den Aufruf `maschinenrichtlinie` vereinheitlicht.

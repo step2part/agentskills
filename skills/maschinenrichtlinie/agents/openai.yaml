@@ -1,4 +1,4 @@
 interface:
   display_name: "Maschinenrichtlinie"
-  short_description: "Fail-closed Maschinen- und Safety-Review"
-  default_prompt: "Use $maschinenrichtlinie to review this RoboMan change and report findings with evidence limits."
+  short_description: "RoboMan ändern und fail-closed prüfen"
+  default_prompt: "Use $maschinenrichtlinie to implement this explicitly requested RoboMan change, verify it offline, and report evidence limits."
